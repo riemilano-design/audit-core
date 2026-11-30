@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Audit Core エージェント組み込みのご案内</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+:root{
+  --ink:#16233b; --sub:#51607a; --line:#d9dee8; --bg:#ffffff; --soft:#f3f5f9;
+  --navy:#16233b; --accent:#0e7c66; --accent-soft:#e3f3ee; --warn:#c2412d; --warn-soft:#fbe9e5;
+  --amber:#b7791f; --amber-soft:#fbf1dc; --gray-soft:#eceff4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:15mm 20mm 18mm 20mm;display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.kicker{font-size:10.5pt;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:3mm}
+h1{font-size:25pt;line-height:1.35;font-weight:700;letter-spacing:.01em;text-wrap:balance}
+.lead{font-size:13pt;line-height:1.75;color:var(--sub);margin-top:4mm;max-width:235mm}
+.body{flex:1;min-height:0;margin-top:8mm;display:flex;flex-direction:column}
+.foot{position:absolute;left:20mm;right:20mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#8a94a6;border-top:.3mm solid var(--line);padding-top:2mm}
+.note{font-size:9.5pt;line-height:1.6;color:var(--sub)}
+b,strong{font-weight:700}
+.grid{display:grid;gap:6mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--soft);border-radius:3mm;padding:6mm 6.5mm}
+.card h3{font-size:14.5pt;line-height:1.45;margin-bottom:2.5mm}
+.card p{font-size:11.5pt;line-height:1.7;color:#33415a}
+.num{font-size:10pt;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:2mm}
+/* cover */
+.cover{background:var(--navy);color:#fff;padding:24mm 26mm}
+.cover .kicker{color:#7fd6c2}
+.cover h1{font-size:36pt;line-height:1.4;margin-top:16mm}
+.cover .lead{color:#c9d2e3;font-size:15pt;margin-top:9mm;max-width:215mm}
+.cover .brand{position:absolute;left:26mm;bottom:22mm;font-size:12pt;color:#c9d2e3;line-height:1.8}
+.cover .brand b{font-size:20pt;color:#fff;letter-spacing:.04em}
+.cover .bar{position:absolute;right:0;top:0;bottom:0;width:9mm;height:auto;border-radius:0;background:var(--accent)}
+/* flow */
+.flow{display:grid;grid-template-columns:62mm 12mm 50mm 12mm 1fr;align-items:center;gap:0}
+.box{border:.4mm solid var(--line);border-radius:3mm;padding:5mm;font-size:11.5pt;line-height:1.6;background:#fff}
+.box b{display:block;font-size:12.5pt;margin-bottom:1mm}
+.stack{display:flex;flex-direction:column;gap:4mm}
+.arrow{text-align:center;font-size:18pt;color:#9aa5b8}
+.engine{background:var(--navy);color:#fff;border-radius:3mm;padding:8mm 4mm;text-align:center;font-size:11pt;line-height:1.6}
+.engine b{display:block;font-size:17pt;letter-spacing:.03em;margin-bottom:1.5mm}
+.ans{display:grid;grid-template-columns:24mm 1fr;align-items:center;border-radius:2.5mm;padding:3.2mm 4mm;font-size:11pt;line-height:1.5}
+.ans b{font-size:12pt}
+.ok{background:var(--accent-soft)} .ok b{color:var(--accent)}
+.ng{background:var(--warn-soft)} .ng b{color:var(--warn)}
+.nf{background:var(--amber-soft)} .nf b{color:var(--amber)}
+.uv{background:var(--gray-soft)} .uv b{color:#4a566b}
+/* comparison */
+.cmp{table-layout:fixed}
+.cmp th{font-size:9.4pt;line-height:1.4;text-align:center;color:var(--navy);vertical-align:bottom;padding:1mm 1mm 2mm;border-bottom:.5mm solid var(--navy)}
+.cmp th.m{text-align:left;width:58mm;color:var(--sub);padding-left:2mm}
+.cmp td{text-align:center;padding:1.9mm 1mm;line-height:1.3}
+.cmp td i{display:block;font-style:normal;font-size:9pt;line-height:1.3;color:var(--sub)}
+.cmp td.m{text-align:left;padding-left:2mm}
+.cmp .ml{display:flex;gap:3mm;align-items:center}
+.cmp td.m b{font-size:11.5pt;display:block}
+.cmp .sy{display:block;font-size:16pt;line-height:1.15}
+.cmp .o{color:var(--accent)} .cmp .t{color:var(--amber)} .cmp .x{color:var(--warn)} .cmp .sy.n{color:var(--sub)}
+.cmp .sep{border-left:.4mm dashed #b9c2d2}
+.cmp tr.ac td{background:var(--accent-soft);border-bottom:none;padding-top:3mm;padding-bottom:3mm}
+.cmp tr.ac td.m b{color:var(--navy);font-size:13pt}
+.cmp3 .card{padding:4.5mm 5.5mm}
+.cmp3 .card h3{font-size:12.5pt;margin-bottom:0}
+.cmp3 .card p{font-size:10.5pt;line-height:1.65}
+.cmp3 .hd{margin-bottom:2mm}
+/* table */
+table{border-collapse:collapse;width:100%;font-size:11pt;line-height:1.55}
+th{font-size:9.5pt;text-align:left;color:var(--sub);font-weight:700;border-bottom:.4mm solid var(--ink);padding:2mm 3mm}
+td{border-bottom:.3mm solid var(--line);padding:2.6mm 3mm;vertical-align:middle}
+.tag{display:inline-block;border-radius:1.5mm;padding:.8mm 2.6mm;font-size:10pt;font-weight:700;white-space:nowrap}
+.tag.ok{color:var(--accent)} .tag.ng{color:var(--warn)} .tag.nf{color:var(--amber)} .tag.uv{color:#4a566b}
+mark{background:#fff3b8;padding:0 .6mm;border-radius:.6mm;color:inherit}
+/* stats */
+.stat{background:var(--soft);border-radius:3mm;padding:6mm 6.5mm;display:flex;flex-direction:column}
+.stat .big{font-size:30pt;font-weight:700;line-height:1.15;color:var(--navy);letter-spacing:-.01em}
+.stat .big small{font-size:13pt;font-weight:700;margin-left:1mm}
+.stat .big .to{color:var(--accent)}
+.stat .cap{font-size:11.5pt;line-height:1.6;margin-top:2.5mm;font-weight:700}
+.stat .src{font-size:9.5pt;line-height:1.55;color:var(--sub);margin-top:1.5mm}
+.callout{border-left:1.2mm solid var(--accent);background:var(--accent-soft);padding:4mm 6mm;font-size:11.5pt;line-height:1.7;border-radius:0 2.5mm 2.5mm 0}
+.callout.warn{border-color:var(--amber);background:var(--amber-soft)}
+/* steps */
+.step{border:.4mm solid var(--line);border-radius:3mm;padding:6mm;display:flex;flex-direction:column;background:#fff}
+.step.hl{border-color:var(--accent);border-width:.7mm}
+.step .n{font-size:10pt;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.step h3{font-size:16pt;margin:1.5mm 0 1mm}
+.step .price{font-size:19pt;font-weight:700;color:var(--navy);margin:1mm 0 3mm}
+.step .price small{font-size:10pt;font-weight:400;color:var(--sub)}
+.step ul{list-style:none;font-size:10.8pt;line-height:1.65;color:#33415a}
+.step li{padding-left:4.2mm;position:relative;margin-bottom:1mm}
+.step li:before{content:"";position:absolute;left:0;top:2.6mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--accent)}
+.ba{display:grid;grid-template-columns:1fr 10mm 1fr;align-items:stretch}
+.ba .col{border-radius:3mm;padding:6mm 7mm}
+.ba .before{background:var(--gray-soft)} .ba .after{background:var(--accent-soft)}
+.ba h3{font-size:12pt;letter-spacing:.1em;margin-bottom:3mm;color:var(--sub)} .ba .after h3{color:var(--accent)}
+.ba ul{list-style:none;font-size:12.5pt;line-height:1.7}
+.ba li{margin-bottom:2.2mm;padding-left:5mm;position:relative}
+.ba li:before{content:"";position:absolute;left:0;top:3.2mm;width:2.2mm;height:2.2mm;border-radius:50%;background:#9aa5b8}
+.ba .after li:before{background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:3mm}
+.chip{border:.35mm solid var(--line);border-radius:10mm;padding:1.6mm 4.5mm;font-size:10.8pt;background:#fff}
+.lim{display:grid;grid-template-columns:9mm 1fr;gap:1mm 3mm;font-size:11.8pt;line-height:1.65}
+.lim .i{font-weight:700;color:var(--amber);font-size:13pt}
+.lim p{margin-bottom:3.4mm}
+.contact{background:var(--navy);color:#fff;border-radius:3mm;padding:5mm 7mm;display:flex;justify-content:space-between;align-items:center;font-size:11.5pt;line-height:1.7}
+.contact b{font-size:14pt}
+
+/* 2026-11-12 に足した部品 */
+.src2{font-size:8.8pt;line-height:1.5;color:var(--sub);margin-top:1.5mm}
+.scene{background:var(--soft);border-radius:3mm;padding:3.8mm 6mm;display:flex;flex-direction:column}
+.scene h3{font-size:13.5pt;line-height:1.4;margin-bottom:2mm}
+.scene dl{display:grid;grid-template-columns:19mm 1fr;gap:1.2mm 3mm;font-size:10.6pt;line-height:1.6;color:#33415a}
+.scene dt{font-weight:700;color:var(--sub);font-size:9.6pt;padding-top:.4mm}
+.scene dt.a{color:var(--accent)}
+.scene .st{margin-top:auto;padding-top:2mm;font-size:9.4pt;color:var(--accent);font-weight:700}
+.qa{background:var(--soft);border-radius:3mm;padding:4.6mm 6mm}
+.qa h3{font-size:12.2pt;line-height:1.45;margin-bottom:1.6mm;padding-left:7mm;position:relative}
+.qa h3:before{content:"Q";position:absolute;left:0;top:-.3mm;color:var(--accent);font-size:13.5pt}
+.qa p{font-size:10.6pt;line-height:1.65;color:#33415a;padding-left:7mm}
+.q4{background:var(--soft);border-radius:3mm;padding:4mm 6mm;display:flex;flex-direction:column}
+.q4 .qn{font-size:11pt;font-weight:700}
+.q4 .hd{margin-bottom:1.6mm}
+.q4 h3{font-size:12.4pt;line-height:1.45}
+.q4 .q4a{font-size:11.2pt;font-weight:700;color:var(--accent);line-height:1.5;margin-bottom:1.4mm}
+.q4 p,.q4 li{font-size:10.3pt;line-height:1.62;color:#33415a}
+.q4 ul{list-style:none}
+.q4 li{padding-left:4.2mm;position:relative;margin-bottom:.6mm}
+.q4 li:before{content:"";position:absolute;left:0;top:2.4mm;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--accent)}
+.q4 li b{color:var(--ink)}
+.q4 .mini{margin-top:auto;padding-top:2.2mm}
+.q4 .ck5{display:grid;grid-template-columns:1fr 1fr;gap:.9mm 4mm;margin-top:1.2mm}
+.q4 .ck5 div{font-size:10.3pt;line-height:1.5;color:var(--ink);display:flex;align-items:center;gap:1.8mm}
+.q4 .ck5 i{font-style:normal;flex:none;width:4.4mm;height:4.4mm;border-radius:50%;background:var(--accent);color:#fff;font-size:8.4pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+.q4 .ck5 .to{color:var(--accent);font-weight:700}
+.take{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:4mm}
+.take>div{border-radius:3mm;padding:4mm 6mm;font-size:11.3pt;line-height:1.7;color:#33415a}
+.take>div b{color:var(--ink)}
+.take .lb{font-size:9.6pt;font-weight:700;letter-spacing:.08em;margin-bottom:1.4mm}
+.take .a{background:var(--soft)} .take .a .lb{color:#6b778c}
+.take .b{background:var(--accent-soft);border-left:1.2mm solid var(--accent);border-radius:0 3mm 3mm 0} .take .b .lb{color:var(--accent)}
+.bar{display:flex;height:17mm;border-radius:3mm;overflow:hidden;font-size:12pt;font-weight:700;line-height:1.3}
+.bar div{display:flex;align-items:center;padding:0 5mm}
+.bar .a{background:var(--accent);color:#fff}
+.bar .b{background:var(--amber-soft);color:var(--amber)}
+.term{border:.4mm solid var(--line);border-radius:3mm;padding:4mm 5mm;font-size:11pt;line-height:1.6;background:#fff}
+.term b{display:block;font-size:12.5pt;margin-bottom:.6mm}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.map div{border:.35mm solid var(--line);border-radius:2.5mm;padding:3mm 4mm;font-size:10.6pt;line-height:1.5;background:#fff}
+.map b{display:block;color:var(--accent);font-size:9.6pt;letter-spacing:.06em;margin-bottom:.6mm}
+
+/* 2026-11-12 第 2 便: 図の部品 */
+.ic{width:6.5mm;height:6.5mm;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icb{width:11mm;height:11mm;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.icb.w{background:var(--warn-soft);color:var(--warn)} .icb.am{background:var(--amber-soft);color:var(--amber)} .icb.g{background:var(--gray-soft);color:#4a566b} .icb.n{background:var(--navy);color:#fff}
+.icb.s{width:8.5mm;height:8.5mm} .icb.s .ic{width:5mm;height:5mm}
+.hd{display:flex;align-items:center;gap:3mm;margin-bottom:2.5mm}
+.hd h3{margin-bottom:0}
+.lane{flex:none;display:grid;grid-template-columns:37mm repeat(5,1fr);border:.4mm solid var(--line);border-radius:3mm;overflow:hidden;background:#fff}
+.lane>div{padding:1.8mm 2mm;border-top:.3mm solid var(--line);display:flex;align-items:center}
+.lane .lh{border-top:0;background:var(--navy);color:#fff;font-size:10pt;font-weight:700;justify-content:center;padding:2mm;letter-spacing:.04em}
+.lane .ll{background:var(--soft);gap:2.5mm;font-size:10.6pt;font-weight:700;line-height:1.35}
+.lane .ll small{display:block;font-weight:400;font-size:8.8pt;color:var(--sub)}
+.lane .ac{background:#eef7f4}
+.sb{position:relative;width:100%;border:.4mm solid var(--line);border-radius:2.5mm;padding:2mm 2.2mm 2mm 7.6mm;font-size:9.8pt;line-height:1.42;background:#fff}
+.sb i{position:absolute;left:1.6mm;top:1.9mm;width:4.8mm;height:4.8mm;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:700;font-size:8.8pt;display:flex;align-items:center;justify-content:center}
+.sb.e{background:var(--navy);color:#fff;border-color:var(--navy)} .sb.e i{background:#fff;color:var(--navy)}
+.sb.k{background:var(--accent-soft);border-color:var(--accent)} .sb.k i{background:var(--accent)}
+.chg{display:grid;grid-template-columns:52mm 1fr 9mm 1fr;gap:3mm 0;align-items:stretch}
+.chg .r{display:flex;align-items:center;gap:3mm;font-size:11.5pt;font-weight:700;line-height:1.35}
+.chg .r small{display:block;font-weight:400;font-size:9pt;color:var(--sub)}
+.chg .b4,.chg .af{border-radius:2.5mm;padding:3mm 5mm;font-size:11pt;line-height:1.55;display:flex;align-items:center}
+.chg .b4{background:var(--gray-soft);color:#33415a} .chg .af{background:var(--accent-soft)}
+.chg .ar{display:flex;align-items:center;justify-content:center;color:#9aa5b8;font-size:13pt}
+.chg .th{font-size:9.6pt;font-weight:700;letter-spacing:.1em;color:var(--sub);padding:0 4.5mm}
+.chg .th.t2{color:var(--accent)}
+.dots{display:flex;flex-wrap:wrap;gap:.85mm;margin-top:2mm}
+.dots span{width:3mm;height:3mm;border-radius:50%;background:var(--amber)}
+.dots span.o{background:var(--accent)} .dots span.x{background:var(--warn)} .dots span.z{background:#c5ccd8}
+.dp{border:.4mm solid var(--line);border-radius:3mm;padding:3.2mm 5mm;background:#fff;font-size:10pt;line-height:1.55}
+.dp b{font-size:11pt} .dp small{font-size:9.4pt;color:var(--sub)}
+.meter{height:2.4mm;border-radius:2mm;background:#dfe4ec;margin-top:2.5mm;overflow:hidden;position:relative}
+.meter span{display:block;height:100%;background:var(--accent);border-radius:2mm}
+.meter.w span{background:var(--warn)} .meter.am span{background:var(--amber)}
+.meter .p{position:absolute;left:0;top:0;background:#9aa5b8;opacity:.9}
+.mini{display:flex;align-items:center;gap:1.5mm;flex-wrap:wrap;font-size:9.6pt;line-height:1.4}
+.mini span{border:.35mm solid var(--line);border-radius:1.8mm;padding:1mm 2.2mm;background:#fff;white-space:nowrap}
+.mini span.e{background:var(--navy);color:#fff;border-color:var(--navy)} .mini span.k{background:var(--accent-soft);border-color:var(--accent)} .mini span.w{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
+.mini em{font-style:normal;color:#9aa5b8}
+.ex{background:#fff;border-radius:2.2mm;padding:2.6mm 2.4mm;margin-bottom:3mm;font-size:9pt;line-height:1.6;white-space:nowrap}
+.ex u{text-decoration:none;display:inline-block;min-width:11.6mm;font-size:8pt;font-weight:700;color:var(--sub)}
+.ex s{text-decoration:none;color:var(--warn);font-weight:700;background:var(--warn-soft);padding:0 1mm;border-radius:.8mm}
+.ex q{quotes:none;color:var(--accent);font-weight:700}
+.cv{position:absolute;right:26mm;bottom:22mm;width:142mm;display:flex;flex-direction:column;gap:2.5mm}
+.cv .row{white-space:nowrap;display:grid;grid-template-columns:1.2fr 6mm 1fr 17mm;align-items:center;gap:2mm;background:rgba(255,255,255,.09);border-radius:2.5mm;padding:3mm 4mm;font-size:10pt;line-height:1.5;color:#e6ebf5}
+.cv small{font-size:8pt;color:#9fb0cc;display:block;letter-spacing:.06em}
+.cv mark{color:var(--navy);font-weight:700}
+.cv .ar{color:#7f8fae;text-align:center}
+.cv .t{font-weight:700;border-radius:1.5mm;padding:.9mm 0;text-align:center;font-size:10pt}
+.cv .t.ok{background:#7fd6c2;color:#0b3d33} .cv .t.ng{background:#f3a79b;color:#5a1409}
+.cv .cap{font-size:8pt;color:#9fb0cc;text-align:right}
+.bigrow{display:flex;align-items:center;gap:4mm}
+.bigrow .meter{flex:1;margin-top:0;height:3mm}
+.bigrow .icb{margin-left:auto}
+.gly{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:13mm;height:10mm;padding:0 2.5mm;border-radius:2.2mm;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:13pt}
+.grid>*{min-width:0}
+.tb{display:flex;align-items:center;gap:2.5mm;font-size:9.6pt;line-height:1.4;margin-top:1.6mm}
+.tb u{text-decoration:none;min-width:12mm;color:var(--sub);font-weight:700} .tb .meter{flex:1;margin-top:0;height:2.6mm} .tb b{min-width:13mm;text-align:right}
+.flow3>*{position:relative} .flow3 .card h3{font-size:13pt}
+.flow3>*+*:before{content:"▶";position:absolute;left:-4.9mm;top:50%;transform:translateY(-50%);color:#9aa5b8;font-size:11pt}
+.stat .meter{height:3mm;margin-top:3.5mm}
+.lc{display:flex;gap:3.5mm;align-items:flex-start;background:var(--soft);border-radius:3mm;padding:4mm 5mm;font-size:10.8pt;line-height:1.6;color:#33415a}
+.lc b{display:block;font-size:12pt;color:var(--ink);margin-bottom:.6mm}
+.nrow{display:flex;justify-content:space-between;align-items:center}
+.dgm{margin-top:auto;padding-top:2mm;flex-wrap:nowrap;font-size:8.2pt;gap:1.1mm}
+.dgm span{padding:.8mm 1.6mm}
+.zn{border:.35mm dashed #9aa5b8;border-radius:2mm;padding:4.6mm 1.6mm 1.5mm;position:relative;display:inline-flex;gap:1.1mm;align-items:center}
+.zn>u{position:absolute;top:.5mm;left:1.6mm;font-size:7.4pt;color:var(--sub);text-decoration:none;font-weight:700;white-space:nowrap}
+.zn.in{border-color:var(--accent);background:#f4faf8} .zn.in>u{color:var(--accent)}
+.tm{margin-top:auto;padding-top:3mm;display:flex;align-items:center;gap:2.5mm;font-size:9.6pt;line-height:1.4;color:var(--sub)}
+.tm b{font-size:12.5pt;color:var(--ink)}
+.box.wi{display:flex;gap:3.5mm;align-items:center}
+.engine .icb{margin:0 auto 2.5mm;background:rgba(255,255,255,.14);color:#fff}
+
+/* 2026-11-30 エージェント向け */
+.code{font-family:Menlo,Consolas,monospace;font-size:9.6pt;line-height:1.6;background:var(--soft);border-radius:2mm;padding:3mm 4mm;white-space:pre;color:var(--ink);margin-top:2mm}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6 M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2 M20 4v5h-5 M20 13a8 8 0 0 1-14 4l-2-2 M4 20v-5h5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16 M8 3v4 M16 3v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="i-bldg" viewBox="0 0 24 24"><path d="M5 21V5l8-2v18 M13 9h6v12 M3 21h18 M8 8h2 M8 12h2 M8 16h2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4 M4 20h16 M8 16v-5 M12 16V8 M16 16v-9"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z M12 10v5 M12 18h.01"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4 M5 4h13l-3 4 3 4H5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-7z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5 M15 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 8h18v8H3z M7 8v3 M11 8v4 M15 8v3"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8 M12 17h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1"/></symbol>
+</defs></svg>
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="bar"></div>
+  <div class="kicker">AI エージェントを作る企業さまへ</div>
+  <h1>エージェントが書く決算の数字に、<br>機械の「検算係」を組み込む。</h1>
+  <p class="lead">Audit Core は、AI エージェントが呼び出す部品です。文章の中の数字を、金融庁に提出された原本のデータ(XBRL)と照らし、「一致・違う・要確認・判断しない」を JSON で返します。点検に生成 AI を使わず、外部へ通信しません。</p>
+  <div class="brand"><b>Audit Core</b><br>エージェント組み込みのご案内 ／ 2026 年 11 月</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">30 秒でわかる要点</div>
+  <h1>数字を「特定する」のはエージェント、<br>「確かめる」のは Audit Core。</h1>
+  <p class="lead">エージェントは文章を書き、数字がどの項目・どの期の値かの見当を付けます。Audit Core はその見当を原本の値と決まった手順で照らし、結果と根拠を返します。止まった数字だけを、エージェントの書き直しか人の確認に回せます。</p>
+  <div class="body" style="margin-top:6mm">
+    <div class="grid g3">
+      <div class="card"><div class="num">何をする部品か</div><div class="hd"><span class="icb"><svg class="ic"><use href="#i-search"/></svg></span><h3>数字を原本と照らす</h3></div><p>文章の数字、またはエージェントが出した「値と参照先」を、有価証券報告書の XBRL の値と照らします。</p></div>
+      <div class="card"><div class="num">どう組み込むか</div><div class="hd"><span class="icb"><svg class="ic"><use href="#i-plug"/></svg></span><h3>関数・コマンド 1 つ</h3></div><p>Python のライブラリとして呼ぶか、コマンドに JSON を渡します。結果も JSON。実行時の依存は標準ライブラリだけです。</p></div>
+      <div class="card"><div class="num">何が得られるか</div><div class="hd"><span class="icb"><svg class="ic"><use href="#i-list"/></svg></span><h3>止める理由と記録</h3></div><p>数字ごとに状態・照らした原本の値・見た属性と見ていない属性が残ります。エージェントの次の手を決める材料になります。</p></div>
+    </div>
+    <div class="callout" style="margin-top:6mm">わからないものを「合っている」と言わない。原本の 1 つの値に結べない数字は、推測で埋めずに「要確認」で返します。</div>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">組み込みの流れ</div>
+  <h1>エージェントのループの中に、検算の 1 段を足す。</h1>
+  <p class="lead">書く → 照らす → 止まった数字だけ直す。照合は 1 文書 1 秒前後なので、生成のたびに呼べます。</p>
+  <div class="body">
+    <div class="lane" style="grid-template-columns:46mm repeat(4,1fr)">
+      <div class="lh">担当</div><div class="lh">1 書く</div><div class="lh">2 照らす</div><div class="lh">3 分ける</div><div class="lh">4 直す・回す</div>
+      <div class="ll"><span class="icb s"><svg class="ic"><use href="#i-pen"/></svg></span><span>エージェント<small>LLM</small></span></div>
+      <div><div class="sb"><i>1</i>決算の要約・分析を書く。数字ごとに値・単位・参照先(項目と期)の見当を付ける</div></div>
+      <div></div>
+      <div></div>
+      <div><div class="sb"><i>4</i>「違う」は添えられた原本の値で書き直し、もう一度照らす</div></div>
+      <div class="ll ac"><span class="icb s n"><svg class="ic"><use href="#i-gear"/></svg></span><span>Audit Core<small>決まった手順</small></span></div>
+      <div class="ac"></div>
+      <div class="ac"><div class="sb e"><i>2</i>原本の XBRL の値と照合。生成 AI は使わない・通信しない</div></div>
+      <div class="ac"><div class="sb k"><i>3</i>状態・原本の値・保留の理由・見た属性を JSON で返す</div></div>
+      <div class="ac"></div>
+      <div class="ll"><span class="icb s"><svg class="ic"><use href="#i-user"/></svg></span><span>人<small>担当・承認</small></span></div>
+      <div></div><div></div><div></div>
+      <div><div class="sb"><i>5</i>「要確認」「判断しない」だけを見て承認する</div></div>
+    </div>
+    <div class="take">
+      <div class="a"><div class="lb">エージェントだけの場合</div>数字の確かめも LLM に頼むと、聞くたびに答えが変わることがあり、何と照らしたかが残りません。</div>
+      <div class="b"><div class="lb">Audit Core を足すと</div>同じ入力にはいつも同じ答え。どの数字を原本のどの値と照らしたかが、1 件ずつ記録に残ります。</div>
+    </div>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">部品の一覧</div>
+  <h1>いま使える部品と、開発中の部品。</h1>
+  <p class="lead">使える部品は 3 つ。開発中の部品は、検証の手順を終えたものから数字を添えてお出しします。</p>
+  <div class="body" style="margin-top:5mm">
+    <table>
+      <tr><th style="width:52mm">部品</th><th>入力</th><th>出力</th><th style="width:26mm">状態</th></tr>
+      <tr><td><b>文章の照合</b><br><span class="note">verify_document</span></td><td>文章(テキスト)と、有価証券報告書の ZIP</td><td>文中の数字ごとの状態と、照らした原本の値(JSON)</td><td><span class="tag ok">使える</span></td></tr>
+      <tr><td><b>主張の照合</b><br><span class="note">verify_external</span></td><td>エージェントが出した値・単位・参照先</td><td>状態・保留したか・保留の規則・見た属性 / 見ていない属性(JSON)</td><td><span class="tag ok">使える</span></td></tr>
+      <tr><td><b>日本語のレポート</b><br><span class="note">report_customer</span></td><td>照合の JSON</td><td>違う → 要確認 → 判断しない → 一致の順の日本語の報告(判定は変えない)</td><td><span class="tag ok">使える</span></td></tr>
+      <tr><td><b>英文の表の照合</b></td><td>英文の決算短信の表と、日本語の原本データ</td><td>食い違う欄の候補</td><td><span class="tag nf">試作</span></td></tr>
+      <tr><td><b>XBRL の作成</b></td><td>今年の本文と、前の年の XBRL</td><td>今年の inline XBRL の下書き(規則で置けない欄を AI が埋め、検査の道具に通す)</td><td><span class="tag uv">開発中</span></td></tr>
+      <tr><td><b>会計データから資料</b></td><td>会計ソフトの書き出し(CSV)</td><td>決算の資料の下書き・その点検レポート・人に聞く項目の画面</td><td><span class="tag uv">開発中</span></td></tr>
+    </table>
+    <p class="note" style="margin-top:3mm">※ 英文の表の照合は、エンジンとは別の小さな道具です。開発中の 2 つは社内の試しの段階で、この資料には数字を載せていません。</p>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">呼び方と返り値</div>
+  <h1>JSON を渡して、JSON を受け取る。</h1>
+  <p class="lead">エージェントのツールとして定義しやすい形です。返り値の状態で、次の手(そのまま出す・書き直す・人に回す)を分けられます。</p>
+  <div class="body" style="margin-top:5mm">
+    <div class="grid g2">
+      <div class="card" style="background:#fff;border:.4mm solid var(--line)"><div class="num">エージェントが渡す(主張の照合)</div>
+<pre class="code">{"kind": "single_value",
+ "value": 771000.0,
+ "unit": "千円",
+ "pointers": [
+   "jppfs_cor:CurrentAssets@CurrentYearInstant"]}</pre>
+        <p class="note" style="margin-top:3mm">値・単位・参照先(項目と期)。参照先の見当はエージェントが付けます。</p></div>
+      <div class="card" style="background:#fff;border:.4mm solid var(--line)"><div class="num">Audit Core が返す</div>
+<pre class="code">state      一致 / 値違い / 参照先なし / 判定不能
+held       保留したか(true / false)
+hold_rules 保留した規則
+checks     見た属性
+unchecked  見ていない属性</pre>
+        <p class="note" style="margin-top:3mm">「一致」は存在と値の検査を通り、保留の規則が 1 つも働かなかったという意味です。見ていない属性は毎回返します。</p></div>
+    </div>
+    <div class="chips" style="margin-top:6mm">
+      <span class="chip">Python 3.9 以上</span><span class="chip">実行時の依存は標準ライブラリだけ</span><span class="chip">コマンド 2 つ(audit-core-verify-document / -external)</span><span class="chip">点検に外部の通信なし</span><span class="chip">API の鍵なしで動く</span>
+    </div>
+    <p class="note" style="margin-top:3mm">※ 上の入力は形の説明のための例です。原本の書類を手元に持たない場合は、EDINET からの取得が別に要ります。</p>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">エージェントに向く 4 つの性質</div>
+  <h1>速く、ぶれず、外に出さず、わからない時は止まる。</h1>
+  <div class="body">
+    <div class="grid g2" style="gap:5mm">
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-repeat"/></svg></span><h3>同じ入力に、いつも同じ答え</h3></div><p>点検に生成 AI を使いません。エンジンの中心は 429 行の存在と値の検査で、なぜそう判定したかを後から説明できます。</p></div>
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-clock"/></svg></span><h3>生成のたびに呼べる速さ</h3></div><p>AI が書いた文 200 本で、1 文書の照合は中央値 0.7 秒・最大 1.6 秒(ノート PC 1 台・Apple M2 での 1 回の測定)。</p></div>
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-lock"/></svg></span><h3>文章を外に出さない</h3></div><p>御社の機械 1 台の中で動きます。点検のたびの通信も、使った分の課金もありません(初回のラベルの取得だけ通信が要ります)。</p></div>
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-alert"/></svg></span><h3>わからない時は保留</h3></div><p>期間・単位・区分のすり替えは保留で止めます(18/18・24/24・24/24)。正しい参照先では、保留は 50 行中 0 行で働きませんでした。</p></div>
+    </div>
+    <p class="note" style="margin-top:4mm">※ 同時に何本を処理できるかは測っていません。数字は当方の検証の記録によります。</p>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">実績 ― わざと誤りを仕込んで測りました</div>
+  <h1>誤った数字を、どれだけ止められたか。</h1>
+  <div class="body">
+    <div class="grid g2" style="gap:5mm">
+      <div class="stat"><div class="big">241<small>/ 243 個</small></div><div class="cap">数字を 1 字だけ書き換えた誤りを止めた</div><div class="src">有価証券報告書 1 書類を原本に、AI が書いた経営分析の文の数字を 1 つずつ変えて点検</div><div class="meter"><span style="width:99.2%"></span></div></div>
+      <div class="stat"><div class="big">66<small>個すべて</small></div><div class="cap">期間・単位・区分のすり替えを止めた</div><div class="src">「いつ」「単位」「どの部門」だけを入れ替えた誤り(18 + 24 + 24 個)</div><div class="meter"><span style="width:100%"></span></div></div>
+      <div class="stat"><div class="big">1,195<small>/ 1,196 個</small></div><div class="cap">値を少しだけずらした誤りを止めた</div><div class="src">AI が書いた文 200 本の「○億○万円」型の数字。別の値に置き換えた誤りは 542 個すべてを止めた</div><div class="meter"><span style="width:99.9%"></span></div></div>
+      <div class="stat"><div class="big">373<small>/ 377 個</small></div><div class="cap">「前期」と「当期」の取り違えを止めた</div><div class="src">表の前期の列に当期の値を入れた誤り。文中の「前期の○○」型は 141 個中 129 個</div><div class="meter"><span style="width:98.9%"></span></div></div>
+    </div>
+    <p class="note" style="margin-top:4mm">※ いずれも当方の検証で、公開されている有価証券報告書と AI に書かせた文に誤りを仕込んで測った数です。御社の文章で同じ結果になることをお約束するものではありません。</p>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">実績 ― 効果と検証の厚み</div>
+  <h1>人が見る数字は、1 本 83 個から 25 個へ。</h1>
+  <p class="lead">AI が書いた決算の文章 200 本の実測の平均です。残りの 58 個は自動で「一致」を確認し、照らした原本の値の記録が残ります。</p>
+  <div class="body" style="margin-top:6mm">
+    <div class="bar"><div class="a" style="width:70%">自動で「一致」 約 58 個</div><div class="b" style="width:30%">人が確認 約 25 個</div></div>
+    <div class="grid g4" style="margin-top:6mm">
+      <div class="stat"><div class="big">97<small>書類</small></div><div class="cap">有価証券報告書</div><div class="src">実際に提出された原文で動作を確認</div></div>
+      <div class="stat"><div class="big">360<small>本</small></div><div class="cap">AI が書いた文</div><div class="src">9 つの書き方。数字は 29,287 個</div></div>
+      <div class="stat"><div class="big">70.1<small>%</small></div><div class="cap">自動で「一致」</div><div class="src">200 本の数字 16,588 個のうち 11,625 個</div></div>
+      <div class="stat"><div class="big">7,601<small>本</small></div><div class="cap">自動テスト</div><div class="src">変更が既存の動きを壊すと止まる</div></div>
+    </div>
+    <p class="note" style="margin-top:4mm">※ 「一致」は原本の値と結び付いた数字の割合で、文章の正しさの割合ではありません。資料の数字は 2026 年 11 月 10 日時点の記録によります。予測を先に書いて固定し、外れた結果も消さずに残しています。</p>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">先にお伝えします</div>
+  <h1>負けた数と、できないこと。</h1>
+  <div class="body" style="margin-top:6mm">
+    <div class="grid g2" style="gap:6mm">
+      <div class="card" style="background:var(--warn-soft)"><div class="num" style="color:var(--warn)">負けた数</div><h3>結び付けた数は、一般の LLM の半分</h3><p>表計算の 24 件の正解で、一般の LLM は 24 件を正しく結びました。Audit Core は 12 件で、残り 12 件は保留し、誤って結んだのは 0 件でした。当てる数で LLM に勝つ道具ではなく、<b>外さずに止める道具</b>です。だから LLM と組み合わせます。</p></div>
+      <div class="lim" style="align-content:start">
+        <span class="i">1</span><p><b>原本は有価証券報告書のデータです。</b>決算短信や社内のデータを原本にするには、つなぎ込みが要ります。</p>
+        <span class="i">2</span><p><b>確かめるのは数字だけです。</b>意見・見通し・文章の良し悪しは判断しません。</p>
+        <span class="i">3</span><p><b>見逃しと止めすぎがあります。</b>書き方によっては誤りを通し、正しい数字を止めることもあります。</p>
+        <span class="i">4</span><p><b>読むのは日本語の文章です。</b>英文は表の照合を試作中です。</p>
+        <span class="i">5</span><p><b>導入実績はこれからです。</b>数字はすべて当方の検証によるものです。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">開発中の部品</div>
+  <h1>確かめるだけでなく、作る側へ。</h1>
+  <p class="lead">同じ「原本と照らす」考え方で、作る工程そのものを AI のエージェントに任せる部品を開発しています。確かめる部品が、作った物の点検を受け持ちます。</p>
+  <div class="body" style="margin-top:6mm">
+    <div class="grid g3 flow3" style="gap:8mm">
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-db"/></svg></span><h3>会計データから資料</h3></div><p>会計ソフトの書き出しを、保存の時に項目の札を付けて貯め、決算の資料の下書きを作ります。迷う項目だけを人に聞く画面を出します。</p></div>
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-doc"/></svg></span><h3>XBRL の作成</h3></div><p>今年の本文と前の年の XBRL から、今年の XBRL を組みます。規則で置けない欄は AI が前の年の表を見て埋め、検査の道具に通します。</p></div>
+      <div class="card"><div class="hd"><span class="icb"><svg class="ic"><use href="#i-check"/></svg></span><h3>点検レポート</h3></div><p>書いた資料の数字に札を付け、確定した台帳の値と照らして、要修正・精査・軽量確認に分けたレポートを出します。</p></div>
+    </div>
+    <div class="callout warn" style="margin-top:7mm">開発中の部品は、社内の試しの段階です。<b>数字は、予測を先に固定した検証の手順を終えてからお出しします。</b>PoC で御社の素材を使って試すことはご相談ください。</div>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">始め方</div>
+  <h1>まず 3 本、無償でお試しください。</h1>
+  <div class="body" style="margin-top:6mm">
+    <div class="grid g3">
+      <div class="step hl"><div class="n">STEP 1</div><h3>無償診断</h3><div class="price">無償</div><ul>
+        <li>エージェントが書いた文章を 3 本まで</li>
+        <li>数字ごとの判定(JSON と日本語のレポート)をお返しします</li>
+        <li>原本が有価証券報告書(EDINET)の文章が対象</li></ul></div>
+      <div class="step"><div class="n">STEP 2</div><h3>組み込みの検証(PoC)</h3><div class="price">お見積り</div><ul>
+        <li>御社のエージェントのツールとしてつなぎ、文章 30 本まで</li>
+        <li>結果の見込みを先に書面でお出しし、結果と並べてご報告</li>
+        <li>開発中の部品の試しもご相談ください</li></ul></div>
+      <div class="step"><div class="n">STEP 3</div><h3>本導入</h3><div class="price">お見積り</div><ul>
+        <li>社内に置く形・組み込む形・文章を送る形から選べます</li>
+        <li>制度の年次改正への対応と保守を含みます</li>
+        <li>技術一式の譲渡のご相談も承ります</li></ul></div>
+    </div>
+    <div class="contact" style="margin-top:6mm">
+      <div><b>お問い合わせ</b><br>無償診断のお申し込み・ご質問は、下記までご連絡ください。</div>
+      <div style="text-align:right"><b>山中 雄史</b>(Audit Core 開発者)<br>riemilano@gmail.com ／ 080-6413-9526</div>
+    </div>
+  </div>
+  <div class="foot"><span>Audit Core エージェント組み込みのご案内</span><span>11</span></div>
+</section>
+
+<script>
+(function(){var bad=[];document.querySelectorAll('.slide').forEach(function(s,i){
+  var f=s.querySelector('.foot');var limit=f?f.getBoundingClientRect().top:s.getBoundingClientRect().bottom;
+  var maxb=0;s.querySelectorAll('.body *, h1, .lead').forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom>maxb)maxb=r.bottom;if(r.right>s.getBoundingClientRect().right-1)bad.push('R'+(i+1));});
+  if(maxb>limit-4)bad.push('B'+(i+1)+':'+Math.round(maxb-limit));
+  if(s.scrollHeight>s.clientHeight+1)bad.push('S'+(i+1));});
+document.documentElement.setAttribute('data-overflow',bad.length?bad.join(','):'none');})();
+</script>
+</body>
+</html>
