@@ -1,0 +1,29 @@
+{
+ "便": "EP0 開発の 30 組(測定と呼ばない)",
+ "組の判定": {
+  "same": 205,
+  "few": 26,
+  "none": 38
+ },
+ "判定が付いた欄": 7817,
+ "当たった欄": 9867,
+ "注入": {
+  "A|0|end|false": 198,
+  "A|0|other|false": 200,
+  "A|1|end|false": 270,
+  "A|1|other|false": 7,
+  "A|2|end|false": 7,
+  "A|2|end|true": 78,
+  "A|3|end|false": 53,
+  "A|3|end|true": 405,
+  "A|3|other|false": 44,
+  "B|0|false": 285,
+  "B|0|true": 26,
+  "B|1|false": 186,
+  "B|1|true": 84,
+  "B|2|false": 1,
+  "B|2|true": 66,
+  "B|3|false": 84,
+  "B|3|true": 175
+ }
+}
