@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開示書類の数字の点検 ― 試験導入のご相談</title>
+<style>
+@page{size:A4;margin:14mm 16mm 14mm}
+:root{--ink:#16233b;--sub:#51607a;--line:#d9dee8;--soft:#f3f5f9;--acc:#0e7c66;--acc-soft:#e3f3ee;--warn:#b7791f;--warn-soft:#fbf1dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{max-width:180mm;margin:0 auto}
+@media screen{body{padding:16px}}
+.kicker{font-size:9pt;letter-spacing:.14em;color:var(--acc);font-weight:700}
+h1{font-size:18pt;line-height:1.4;font-weight:700;margin-top:1.5mm}
+.meta{font-size:9pt;color:var(--sub);margin-top:1.5mm}
+h2{font-size:12.5pt;font-weight:700;margin:6mm 0 2.4mm;padding-bottom:1.2mm;border-bottom:.45mm solid var(--ink);break-after:avoid}
+h3{font-size:10.5pt;font-weight:700;margin:3mm 0 1.4mm;break-after:avoid}
+p,li,td,th{font-size:9.8pt;line-height:1.65}
+p{margin-bottom:1.6mm}
+ul,ol{margin:0 0 1.6mm 5mm}
+li{margin-bottom:.7mm}
+table{border-collapse:collapse;width:100%;margin-bottom:2mm}
+th,td{border:.25mm solid var(--line);padding:1.4mm 2.2mm;vertical-align:top;text-align:left}
+thead th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+.lead{margin-top:3.5mm;background:var(--soft);border-left:1.6mm solid var(--acc);padding:3.5mm 5mm}
+.lead p{font-size:10.4pt;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-bottom:2.5mm}
+@media screen and (max-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:.3mm solid var(--line);border-top:1.2mm solid var(--acc);padding:2.4mm 2.8mm}
+.step .k{font-size:8.6pt;color:var(--sub);font-weight:700}
+.step p{font-size:9.3pt;margin:.6mm 0 0}
+.box{border:.3mm solid var(--line);padding:2.8mm 3.6mm;margin-bottom:2.2mm;break-inside:avoid}
+.box.warn{border-left:1.4mm solid var(--warn);background:var(--warn-soft)}
+.note{font-size:8.8pt;color:var(--sub)}
+.foot{margin-top:5mm;padding-top:2mm;border-top:.25mm solid var(--line);font-size:8.6pt;color:var(--sub)}
+.pb{break-before:page}
+</style>
+</head>
+<body>
+
+<div class="kicker">AUDIT CORE ・ DISCLOSURE NUMBER CHECK</div>
+<h1>開示書類の数字を、原本データ(XBRL)と照らして点検する<br>試験導入のご相談</h1>
+<div class="meta">2026 年 12 月 1 日 ・ 山中</div>
+
+<div class="lead"><p>決算短信や有価証券報告書の XBRL(取引所や EDINET に出す原本データ)を正本にして、そこから作られる書類 ― <b>決算説明資料・英文の開示・統合報告書・要約</b> ― の数字が原本と同じかを機械で照らし、<b>違う数の候補</b>を、頁と行を付けた一覧でお返しします。生成 AI は使いません。同じ書類を入れれば、同じ結果が出ます。</p></div>
+
+<h2>1. こんな作業をお持ちの方へ</h2>
+<ul>
+<li>決算説明資料・英文の決算短信・統合報告書などを<b>作って納める</b>立場で、数字の誤りの責任を負っている。</li>
+<li>納める前に、資料の数字を決算短信と<b>人の目で読み合わせ</b>ている。決算の時期に、その時間が集中する。</li>
+<li>数字の転記・更新の漏れ(前の期の数が残る、修正前の予想のまま、桁や単位の取り違え)を、仕組みで減らしたい。</li>
+</ul>
+
+<h2>2. 何をお渡しいただき、何をお返しするか</h2>
+<div class="steps">
+<div class="step"><div class="k">1 お渡しいただく物</div><p>点検したい書類(PDF)と、同じ期の決算短信か有報。公開済みの物なら、題名だけで足ります。</p></div>
+<div class="step"><div class="k">2 当方が照らす</div><p>書類の数字を、原本データの同じ項目・同じ期の数と照らします。</p></div>
+<div class="step"><div class="k">3 お返しする物</div><p>違う数の候補の一覧(頁・行・書類の数・原本の数・どの期の数か)と、照らせた数・照らせなかった数の内訳。</p></div>
+<div class="step"><div class="k">4 ご確認</div><p>候補を紙面でご確認いただき、当て違いを教えていただく。その分を直して、もう一度照らします。</p></div>
+</div>
+<p class="note">候補は「誤り」ではありません。道具の当て違いや表し方の違いが混ざります。最後に紙面を確かめるのは人です。</p>
+
+<h2>3. いまの段階(正直にお伝えします)</h2>
+<div class="box">
+<h3 style="margin-top:0">英文の決算短信: 実物で測った道具が在ります</h3>
+<p>日本語の決算短信の XBRL と英文の決算短信の PDF を照らすブラウザの道具を作り、公開された実物で測りました。通期の短信 200 本では、19 本・23 欄で日本語と英文の数が違っていました(人が紙面で確認した数)。違い方は 1 字の違い・数字の入れ替わり・桁・符号などです。</p>
+</div>
+<div class="box warn">
+<h3 style="margin-top:0">決算説明資料: 試作の段階です</h3>
+<p>公開された中間決算の説明資料 37 本で試しました。決算短信の主な 4 項目(売上高・営業利益・経常利益・純利益)の数の 6 割ほどは、資料の中に同じ数として見つかりました。一方で、説明資料は会社ごとに形が違い、同じ行に別の期・修正前の予想・別の区分の数が並ぶため、どの会社にも同じ規則を当てると当て違いが多く出ます。</p>
+<p style="margin:0"><b>そこで、どの会社にも効く汎用品を先に作るのではなく、御社が作っている資料の形に合わせて作り、御社の過去の資料で測った数をお見せしてから、お使いいただく形をご提案します。</b></p>
+</div>
+
+<h2>4. 進め方(3 段)</h2>
+<table>
+<thead><tr><th style="width:34mm">段</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td><b>1. 公開資料で試す</b></td><td>御社が過去に作った、<b>すでに公開されている</b>資料を数本お知らせください。当方が照らし、結果の一覧と、照らせた数・照らせなかった数をお返しします。公開済みの物だけを使うので、機密の受け渡しは要りません。</td></tr>
+<tr><td><b>2. 試験導入</b></td><td>次の決算で、納める前の資料を実際に照らします。対象の書類・項目・お返しの形(一覧・Excel・レポート)を決めて、条件をご相談します。</td></tr>
+<tr><td><b>3. 続けてお使いいただく</b></td><td>毎期の点検としてお受けするか、道具として御社の中でお使いいただくか(ライセンス)を選べます。書類の中身を社外に出さずに済む形(ブラウザの中で読むだけの道具)にもできます。</td></tr>
+</tbody>
+</table>
+<p class="note">日数と費用は、書類の種類と本数を伺ってからお伝えします。</p>
+
+<h2>5. 最初の打ち合わせで伺いたいこと(30 分ほど)</h2>
+<ol>
+<li>いま、資料の数字の照合はどのように、何人で、何時間ほどかけていますか。</li>
+<li>過去に、数字の転記や更新の漏れが外に出たこと、直前に見つかったことはありますか。</li>
+<li>一番照合に手間のかかる書類はどれですか(説明資料・英文・統合報告書・その他)。</li>
+<li>原本データ(XBRL)を正本にして照らす仕組みに、使い道はありそうですか。</li>
+<li>公開済みの過去の資料で、一度試してみたいですか。</li>
+<li>いまの照合の手間や外注の費用は、どこの予算から出ていますか。</li>
+</ol>
+
+<h2>6. お約束すること</h2>
+<ul>
+<li>生成 AI に数字を判断させません。同じ書類には同じ結果を返します。</li>
+<li>照らせなかった数・見ていない範囲を、結果と一緒にお伝えします。「候補が 0 件」を「誤りが無い」とは書きません。</li>
+<li>お預かりした資料と結果を、ほかの目的に使ったり、社名を出して紹介したりしません。</li>
+</ul>
+
+<div class="foot">この紙の数は、2026 年 11 月〜12 月 1 日に当方が公開データで測った記録から写した物です。金額は書いていません。</div>
+</body>
+</html>
