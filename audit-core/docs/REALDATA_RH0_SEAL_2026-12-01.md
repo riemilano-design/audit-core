@@ -62,3 +62,9 @@ RD2 との違いは 2 つ: (1) 素材は有報だけ(決算短信を使わない
 - 照合の規則(SV の S1〜S9)と頼みの紙は RD0〜RD2 の社を見てから作った。この便の社は見ていないが、同じ時期の上場会社の有報。
 - 日本基準の社だけ。IFRS・米国基準の社は除いた。
 - 「資料に残る誤り」は 16 項目の中だけ。資料の文章の正しさではない。
+
+## 追記 2026-12-01(実装の時に分かったこと。対象・除外・分母・予測は変えない。素材の作り・席・測定の前)
+
+1. **RD0〜RD2 の席の紙と、保存の席の出力を置く手順は、scratchpad に在って消えていた。** 紙は全部 commit 済みの元(`explore/sv0`・`sv2`・`sv3`・`sv4`・`sv6`〜`sv8`・`sv10`・`rd1`・`rd2`)から写した。埋める席の紙 `BRIEF_FILL_STORE.md` は、この session の記録に残る字(RD0 の前に表示した物)が `explore/sv1/BRIEF_FILL.md` と末尾の改行だけ違うことを確かめ、`sv1/BRIEF_FILL.md` を写した。ほかの紙は、RD の時の写しと byte で同じかは確かめていない(当時は commit 済みの元を `cp` で集めた手順が記録に残る)。置く手順 `place.sh`・`orig.py` は、この session の記録に残る字のまま回復した。写しの元と sha256 は `measure/realdata_rh0_2026-12-01/SOURCES.json`。
+2. **§1 (e) の提出者:** `load_instance` は字の fact を持たないので、`EDINETCodeDEI` は有報の `PublicDoc` の htm の字から読む(`select.py` の `dei_filer`)。
+3. **§1 (a):** zip として読めない物も (a) に数える。
