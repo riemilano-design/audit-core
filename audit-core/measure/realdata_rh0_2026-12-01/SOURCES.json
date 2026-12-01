@@ -1,0 +1,150 @@
+{
+ "explore_copy": {
+  "rd0/build_rd0.py": {
+   "元": "explore/rd0/build_rd0.py",
+   "sha256": "26ab9ab683bdffa0a74a7daa5eac6ed06d6db3865c86e76fcc0cf99632dc5380",
+   "元と同じ": true
+  },
+  "rd0/tally_rd0.py": {
+   "元": "explore/rd0/tally_rd0.py",
+   "sha256": "0f40661db7dd21129625ed7a1cfdeec959a6de44a59efd431f6a2f1798864db4",
+   "元と同じ": true
+  },
+  "sv0/tally.py": {
+   "元": "explore/sv0/tally.py",
+   "sha256": "cddd62431ecff7cdc08d207eaf27d1d40d23860adaf0b1f50900db030776211c",
+   "元と同じ": true
+  },
+  "sv1/build_store.py": {
+   "元": "explore/sv1/build_store.py",
+   "sha256": "ea3c2f5120422e6a7cb5f32253cdb832a3da95f2a39e2b13783da003a133529b",
+   "元と同じ": true
+  },
+  "sv1/tally_sv1.py": {
+   "元": "explore/sv1/tally_sv1.py",
+   "sha256": "ed551e355e3ddbb5f9be434cefaadff40ea2038cf65c7f823f8023dd28b02a94",
+   "元と同じ": true
+  },
+  "sv10/build_sv10.py": {
+   "元": "explore/sv10/build_sv10.py",
+   "sha256": "a181b1edfd792ac4d6cebab2614fc1c04481d562d8838e6078dd37baec96841d",
+   "元と同じ": true
+  },
+  "sv10/tally_sv10.py": {
+   "元": "explore/sv10/tally_sv10.py",
+   "sha256": "8156a00e5207a8894e0fdadde5579f1ceff9f731a11f69d8791d272c9be038d0",
+   "元と同じ": true
+  },
+  "sv11/tally_sv11.py": {
+   "元": "explore/sv11/tally_sv11.py",
+   "sha256": "05ba71d1074c08bede5c8bcc4e7321f86201366ffcf0db85b3fc7b0843473894",
+   "元と同じ": true
+  },
+  "sv12/tally_sv12.py": {
+   "元": "explore/sv12/tally_sv12.py",
+   "sha256": "39eb93fd5d168d87b6b0d6abd6db3eba8351043966f94747473b009606e22fc3",
+   "元と同じ": true
+  },
+  "sv13/build_sv13.py": {
+   "元": "explore/sv13/build_sv13.py",
+   "sha256": "21f07ad8de93df9f4301ee1ea1c97d47c41951637a4f458f053c399707c1d4f7",
+   "元と同じ": true
+  },
+  "sv13/tally_sv13.py": {
+   "元": "explore/sv13/tally_sv13.py",
+   "sha256": "a1e81d39bd13bfe00240db4542bbaa8e659f02f7283dc41384a37444f1416b7d",
+   "元と同じ": true
+  },
+  "sv2/tally_sv2.py": {
+   "元": "explore/sv2/tally_sv2.py",
+   "sha256": "92ad03be0d0fe51135669c4c3f134a243891ced20382863de31a80f09356ac89",
+   "元と同じ": true
+  },
+  "sv4/tally_sv4.py": {
+   "元": "explore/sv4/tally_sv4.py",
+   "sha256": "15ef263e1a876368cc560d392021ffb4f972ce7f52f7c63b8f2092a11394fe99",
+   "元と同じ": true
+  },
+  "sv5/build_sv5.py": {
+   "元": "explore/sv5/build_sv5.py",
+   "sha256": "8a7fc9c3d6aa685b6999961bbc87dd997210ec39509b4bfcb7109d58687841c4",
+   "元と同じ": true
+  },
+  "sv5/tally_sv5.py": {
+   "元": "explore/sv5/tally_sv5.py",
+   "sha256": "41ce57ad7616e5b37e8877db341eafce09926b5f1733f6319374f50459d8f0af",
+   "元と同じ": true
+  },
+  "sv9/tally_sv9.py": {
+   "元": "explore/sv9/tally_sv9.py",
+   "sha256": "3d0cca84d244815b1e89ff71b3e0cb917b17a5e7055fdca253904be6980d6f97",
+   "元と同じ": true
+  }
+ },
+ "briefs": {
+  "BRIEF_DECIDE_RD2.md": {
+   "元": "explore/rd2/BRIEF_DECIDE_RD2.md",
+   "sha256": "e878ebd30feca823ef78829b0ebdbbeba2b77a2cb8de544fbee2ad638a7aad59",
+   "元と同じ": true
+  },
+  "BRIEF_FILL_STORE.md": {
+   "元": "explore/sv1/BRIEF_FILL.md",
+   "sha256": "44ddaa1095eef258c62780dcf4e757cf1c54f16d0217c8b3b914918cf56f72e1",
+   "元と同じ": true
+  },
+  "BRIEF_ITEM.md": {
+   "元": "explore/sv6/BRIEF_ITEM.md",
+   "sha256": "31e64967e80ff0e4862dd55842b2a1bd36830a4cd606db2ae0818712501e5f47",
+   "元と同じ": true
+  },
+  "BRIEF_ITEM_RD1.md": {
+   "元": "explore/rd1/BRIEF_ITEM_RD1.md",
+   "sha256": "42ebc7502ba25112edc8a53ca949dc656de6f821c79f617132bedbf94fe786e8",
+   "元と同じ": true
+  },
+  "BRIEF_ITEM_SV7.md": {
+   "元": "explore/sv7/BRIEF_ITEM_SV7.md",
+   "sha256": "34f8834f7cba60684f70b56c27a9daaa6b38a8f94b2c4dd2b638edc37045e661",
+   "元と同じ": true
+  },
+  "BRIEF_ITEM_SV8.md": {
+   "元": "explore/sv8/BRIEF_ITEM_SV8.md",
+   "sha256": "27354d84c42753a7e44e378061fcaae909215d12324de03a5b52f213407f2118",
+   "元と同じ": true
+  },
+  "BRIEF_KIND.md": {
+   "元": "explore/sv4/BRIEF_KIND.md",
+   "sha256": "730307abdcd11222bf6b0fcfab9f6d58ca534ca0474d50a16714304aca73d4f9",
+   "元と同じ": true
+  },
+  "BRIEF_MARK.md": {
+   "元": "explore/sv2/BRIEF_MARK.md",
+   "sha256": "1b77dc6476c2d3c8d232c0bab59215d1a46b373cc5e20320de9a7dd6e74528ad",
+   "元と同じ": true
+  },
+  "BRIEF_SAVE.md": {
+   "元": "explore/sv0/BRIEF_SAVE.md",
+   "sha256": "1e967d4d935613ae7acc4710d1b801b227c41adec87c30610bc33edb507b6423",
+   "元と同じ": true
+  },
+  "BRIEF_SAVE_ALL.md": {
+   "元": "explore/sv7/BRIEF_SAVE_ALL.md",
+   "sha256": "3650e85eb77f0cb05d36a63daeb8d638bc57d6e6994490df081d2865a39a8119",
+   "元と同じ": true
+  },
+  "BRIEF_STD.md": {
+   "元": "explore/sv3/BRIEF_STD.md",
+   "sha256": "a0bb728a8ee0605973ed6c380e5fe501a61fc681b6691c766eb107a360bdde98",
+   "元と同じ": true
+  },
+  "BRIEF_TEXT.md": {
+   "元": "explore/sv10/BRIEF_TEXT.md",
+   "sha256": "441a61167e73c5f4ac5b53f28f558c08db9080da2bd90bbdf50fb317ce4294aa",
+   "元と同じ": true
+  }
+ },
+ "回復した手順": {
+  "place.sh": "RD2 の scratchpad の place13.sh(この session の記録から字のまま回復)",
+  "orig.py": "同じく orig13.py(末尾の改行だけ足した)"
+ }
+}
