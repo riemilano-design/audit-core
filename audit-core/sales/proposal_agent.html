@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI が書いた数字の照合 ― 試験導入のご相談</title>
+<style>
+@page{size:A4;margin:14mm 16mm 14mm}
+:root{--ink:#16233b;--sub:#51607a;--line:#d9dee8;--soft:#f3f5f9;--acc:#0e7c66;--acc-soft:#e3f3ee;--warn:#b7791f;--warn-soft:#fbf1dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{max-width:180mm;margin:0 auto}
+@media screen{body{padding:16px}}
+.kicker{font-size:9pt;letter-spacing:.14em;color:var(--acc);font-weight:700}
+h1{font-size:18pt;line-height:1.4;font-weight:700;margin-top:1.5mm}
+.meta{font-size:9pt;color:var(--sub);margin-top:1.5mm}
+h2{font-size:12.5pt;font-weight:700;margin:6mm 0 2.4mm;padding-bottom:1.2mm;border-bottom:.45mm solid var(--ink);break-after:avoid}
+h3{font-size:10.5pt;font-weight:700;margin:3mm 0 1.4mm;break-after:avoid}
+p,li,td,th{font-size:9.8pt;line-height:1.65}
+p{margin-bottom:1.6mm}
+ul,ol{margin:0 0 1.6mm 5mm}
+li{margin-bottom:.7mm}
+table{border-collapse:collapse;width:100%;margin-bottom:2mm}
+th,td{border:.25mm solid var(--line);padding:1.4mm 2.2mm;vertical-align:top;text-align:left}
+thead th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+.lead{margin-top:3.5mm;background:var(--soft);border-left:1.6mm solid var(--acc);padding:3.5mm 5mm}
+.lead p{font-size:10.4pt;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-bottom:2.5mm}
+@media screen and (max-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:.3mm solid var(--line);border-top:1.2mm solid var(--acc);padding:2.4mm 2.8mm}
+.step .k{font-size:8.6pt;color:var(--sub);font-weight:700}
+.step p{font-size:9.3pt;margin:.6mm 0 0}
+.box{border:.3mm solid var(--line);padding:2.8mm 3.6mm;margin-bottom:2.2mm;break-inside:avoid}
+.box.warn{border-left:1.4mm solid var(--warn);background:var(--warn-soft)}
+.note{font-size:8.8pt;color:var(--sub)}
+.foot{margin-top:5mm;padding-top:2mm;border-top:.25mm solid var(--line);font-size:8.6pt;color:var(--sub)}
+.pb{break-before:page}
+</style>
+</head>
+<body>
+<div class="kicker">AUDIT CORE ・ NUMBER CHECK FOR AI-WRITTEN REPORTS</div>
+<h1>AI が表から書いた報告の数字を、元の表と照らす部品<br>試験導入のご相談</h1>
+<div class="meta">2026 年 12 月 2 日 ・ 山中</div>
+
+<div class="lead"><p>AI(エージェント)に、会計ソフトの書き出し・Excel・XBRL などの表から報告や資料を書かせるとき、<b>数字ごとに「どの表のどの升から取ったか」の札を付けさせ</b>、機械が札の先の値と文の数字を照らします。合わない数字・札の無い数字・照らせなかった数字を、出す前にお返しします。<b>照らす側には生成 AI を使いません。</b>同じ入力には、同じ結果が出ます。</p></div>
+
+<h2>1. こんな方へ</h2>
+<ul>
+<li>生成 AI で、決算の要約・記事・説明資料・月次の経営報告・予実の報告などを<b>作る道具やサービス</b>を出している、または作っている。</li>
+<li>AI が書いた数字の誤りを、人の読み合わせに頼らず、<b>出す前に仕組みで止めたい</b>。</li>
+<li>AI の出力を別の AI で確かめる形では、なぜ通したかを説明しにくいと感じている。</li>
+</ul>
+
+<h2>2. 仕組み</h2>
+<div class="steps">
+<div class="step"><div class="k">1 元の表</div><p>XBRL・会計ソフトの書き出し・Excel など、項目と期が分かる表。表の様式が変わったら、黙って読まずに止めます。</p></div>
+<div class="step"><div class="k">2 AI が書く</div><p>御社の AI が文を書き、数字ごとに札(表・升)を付けます。札の付け方の指示はこちらでご用意します。</p></div>
+<div class="step"><div class="k">3 機械が照らす</div><p>札の先の値と文の数字を、単位と丸めを含めて照らします。札の無い数字も数えます。</p></div>
+<div class="step"><div class="k">4 お返しする物</div><p>合わない数字の一覧(文・札・表の値)と、照らせた数・照らせなかった数の内訳。</p></div>
+</div>
+<p class="note">「合わない」は誤りと決まったわけではありません。単位や期の書き方の違いが混ざります。最後に確かめるのは人です。</p>
+
+<h2>3. いまの段階(正直にお伝えします)</h2>
+<div class="box">
+<h3 style="margin-top:0">有価証券報告書(XBRL の会社): 実物で検証を終えた流れが 1 本あります</h3>
+<p>有価証券報告書の表と文から AI が資料の 16 項目を埋め、照合が止める流れです。まだ使っていない上場会社 12 社で、AI が埋めた値のうち正しかった行 185 / 186。違った 1 行は照合が止め、資料に残った誤りは 0。負けも書きます: 正しい値を止めすぎた行が 38 / 180 で、先に固定した予測(12% 以下)を外しました。12 社・各 1 回・日本基準の会社だけの結果です。</p>
+</div>
+<div class="box warn">
+<h3 style="margin-top:0">会計ソフトの書き出し・Excel: 作り物の素材で流れを組んだ段階です</h3>
+<p style="margin:0">書き出し → 項目と升の対応の台帳 → AI が書く → 札で照らす、を作り物の素材で 1 本につなぎました。実物の公開の Excel では測っている途中で、まだ数をお見せできる段階ではありません。<b>御社の表と御社の AI の出力で、最初の数を一緒に測らせてください。</b></p>
+</div>
+
+<h2>4. 進め方(3 段)</h2>
+<table>
+<thead><tr><th style="width:34mm">段</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td><b>1. 公開データで試す<br>(無償)</b></td><td>御社の AI が、<b>公開されている</b>決算のデータ(XBRL・データ集の Excel など)から書いた文を 3 本までお渡しください。当方が照らし、結果の一覧と、照らせた数・照らせなかった数をお返しします。機密の受け渡しは要りません。</td></tr>
+<tr><td><b>2. 試験導入</b></td><td>御社の実際の表と AI の出力で照らします。対象の表・文の種類・お返しの形(一覧・JSON・API)を決めて、条件をご相談します。</td></tr>
+<tr><td><b>3. 組み込む</b></td><td>御社の AI の流れの中から呼ぶ部品(API や MCP のサーバーなど)としてお使いいただくか、御社の中で動く形にするかを選べます。表や文を社外に出さずに済む形にもできます。</td></tr>
+</tbody>
+</table>
+<p class="note">2 段目からの日数と費用は、表と文の種類と量を伺ってからお伝えします。</p>
+
+<h2>5. 最初の打ち合わせで伺いたいこと(30 分ほど)</h2>
+<ol>
+<li>AI に書かせている(書かせたい)報告・資料はどれで、元の表は何ですか。</li>
+<li>AI が書いた数字は、いまどのように、誰が確かめていますか。</li>
+<li>過去に、AI や人の転記で数字の誤りが外に出たこと、直前に見つかったことはありますか。</li>
+<li>札を付けて機械が照らす形は、御社の流れに組み込めそうですか。</li>
+<li>公開データで一度試してみたいですか。</li>
+<li>その確かめの手間や費用は、どこの予算から出ていますか。</li>
+</ol>
+
+<h2>6. お約束すること</h2>
+<ul>
+<li>照らす側に生成 AI を使いません。同じ入力には同じ結果を返します。</li>
+<li>照らせなかった数・見ていない範囲を、結果と一緒にお伝えします。「合わない数字が 0 件」を「誤りが無い」とは書きません。</li>
+<li>お預かりした表・文・結果を、ほかの目的に使ったり、社名を出して紹介したりしません。</li>
+</ul>
+
+<div class="foot">この紙の数は、2026 年 11 月〜12 月に当方が公開データで測った記録から写した物です。金額は書いていません。</div>
+</body>
+</html>
