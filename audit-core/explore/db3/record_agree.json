@@ -1,0 +1,48 @@
+{
+ "台帳の揺れ": {
+  "summary": {
+   "both": 4718,
+   "period_kind_same": 4718,
+   "segment_same": 4631,
+   "only_L1": 196,
+   "only_L2": 306
+  },
+  "rows": {
+   "銀行": {
+    "both": 1536,
+    "period_kind_same": 1536,
+    "segment_same": 1536,
+    "only_L1": 196,
+    "only_L2": 288
+   },
+   "電線": {
+    "both": 446,
+    "period_kind_same": 446,
+    "segment_same": 446,
+    "only_L1": 0,
+    "only_L2": 10
+   },
+   "通信2": {
+    "both": 489,
+    "period_kind_same": 489,
+    "segment_same": 409,
+    "only_L1": 0,
+    "only_L2": 8
+   },
+   "保険": {
+    "both": 1723,
+    "period_kind_same": 1723,
+    "segment_same": 1723,
+    "only_L1": 0,
+    "only_L2": 0
+   },
+   "通信3": {
+    "both": 524,
+    "period_kind_same": 524,
+    "segment_same": 517,
+    "only_L1": 0,
+    "only_L2": 0
+   }
+  }
+ }
+}
