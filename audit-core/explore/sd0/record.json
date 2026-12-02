@@ -1,0 +1,692 @@
+{
+ "summary": {
+  "M1_社数": 67,
+  "除外": {
+   "訂正": 0,
+   "読めない": 0
+  },
+  "M2_中央値": 10,
+  "M2_1つ以上の社": 63,
+  "M3_GHGの札の社": 5,
+  "節が在る社": 67,
+  "M4_中央値": 5,
+  "M5_GHGの単位の社": 7,
+  "M6_範囲の字なし": [
+   482,
+   605
+  ],
+  "M7_中央値": 16
+ },
+ "rows": [
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 10,
+   "ghg_nums": 0,
+   "no_scope": 10,
+   "no": 1,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 5,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 2,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 16,
+   "ghg": 0,
+   "tb": true,
+   "nums": 24,
+   "ghg_nums": 0,
+   "no_scope": 20,
+   "no": 3,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 26,
+   "ghg": 0,
+   "tb": true,
+   "nums": 18,
+   "ghg_nums": 0,
+   "no_scope": 15,
+   "no": 4,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 12,
+   "ghg_nums": 0,
+   "no_scope": 12,
+   "no": 5,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 32,
+   "ghg_nums": 0,
+   "no_scope": 18,
+   "no": 6,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 15,
+   "ghg": 0,
+   "tb": true,
+   "nums": 6,
+   "ghg_nums": 0,
+   "no_scope": 6,
+   "no": 7,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 41,
+   "ghg": 3,
+   "tb": true,
+   "nums": 23,
+   "ghg_nums": 0,
+   "no_scope": 22,
+   "no": 8,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 46,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 9,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 6,
+   "ghg": 0,
+   "tb": true,
+   "nums": 8,
+   "ghg_nums": 0,
+   "no_scope": 7,
+   "no": 10,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 7,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 11,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 12,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 14,
+   "ghg_nums": 1,
+   "no_scope": 11,
+   "no": 13,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 14,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 0,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 15,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 0,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 16,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 0,
+   "ghg": 0,
+   "tb": true,
+   "nums": 8,
+   "ghg_nums": 0,
+   "no_scope": 8,
+   "no": 17,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 3,
+   "ghg_nums": 0,
+   "no_scope": 3,
+   "no": 18,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 10,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 19,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 19,
+   "ghg": 0,
+   "tb": true,
+   "nums": 12,
+   "ghg_nums": 0,
+   "no_scope": 9,
+   "no": 20,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 3,
+   "ghg_nums": 0,
+   "no_scope": 3,
+   "no": 21,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 13,
+   "ghg_nums": 0,
+   "no_scope": 12,
+   "no": 22,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 20,
+   "ghg": 0,
+   "tb": true,
+   "nums": 3,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 23,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 25,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 24,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 0,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 25,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 10,
+   "ghg": 0,
+   "tb": true,
+   "nums": 11,
+   "ghg_nums": 0,
+   "no_scope": 11,
+   "no": 26,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 29,
+   "ghg": 4,
+   "tb": true,
+   "nums": 6,
+   "ghg_nums": 2,
+   "no_scope": 2,
+   "no": 27,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 50,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 28,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 6,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 29,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 1,
+   "ghg": 0,
+   "tb": true,
+   "nums": 14,
+   "ghg_nums": 0,
+   "no_scope": 5,
+   "no": 30,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 35,
+   "ghg": 0,
+   "tb": true,
+   "nums": 17,
+   "ghg_nums": 2,
+   "no_scope": 16,
+   "no": 31,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 45,
+   "ghg": 1,
+   "tb": true,
+   "nums": 21,
+   "ghg_nums": 5,
+   "no_scope": 19,
+   "no": 32,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 33,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 34,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 58,
+   "ghg": 0,
+   "tb": true,
+   "nums": 24,
+   "ghg_nums": 3,
+   "no_scope": 17,
+   "no": 35,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 10,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 36,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 38,
+   "ghg_nums": 0,
+   "no_scope": 37,
+   "no": 37,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 7,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 38,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 39,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 2,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 40,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 7,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 41,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 26,
+   "ghg": 12,
+   "tb": true,
+   "nums": 37,
+   "ghg_nums": 1,
+   "no_scope": 25,
+   "no": 42,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 43,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 10,
+   "ghg_nums": 0,
+   "no_scope": 10,
+   "no": 44,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 7,
+   "ghg_nums": 0,
+   "no_scope": 7,
+   "no": 45,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 46,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 7,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 47,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 18,
+   "ghg": 0,
+   "tb": true,
+   "nums": 9,
+   "ghg_nums": 0,
+   "no_scope": 8,
+   "no": 48,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 12,
+   "ghg": 0,
+   "tb": true,
+   "nums": 6,
+   "ghg_nums": 0,
+   "no_scope": 5,
+   "no": 49,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 1,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 50,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 12,
+   "ghg": 0,
+   "tb": true,
+   "nums": 4,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 51,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 10,
+   "ghg": 0,
+   "tb": true,
+   "nums": 6,
+   "ghg_nums": 0,
+   "no_scope": 6,
+   "no": 52,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 28,
+   "ghg_nums": 0,
+   "no_scope": 28,
+   "no": 53,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 10,
+   "ghg": 0,
+   "tb": true,
+   "nums": 10,
+   "ghg_nums": 0,
+   "no_scope": 5,
+   "no": 54,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 55,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 37,
+   "ghg_nums": 0,
+   "no_scope": 34,
+   "no": 56,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 1,
+   "ghg": 0,
+   "tb": true,
+   "nums": 3,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 57,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 31,
+   "ghg_nums": 0,
+   "no_scope": 7,
+   "no": 58,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 6,
+   "ghg": 0,
+   "tb": true,
+   "nums": 15,
+   "ghg_nums": 0,
+   "no_scope": 15,
+   "no": 59,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 5,
+   "ghg_nums": 0,
+   "no_scope": 4,
+   "no": 60,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 3,
+   "ghg": 0,
+   "tb": true,
+   "nums": 3,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 61,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 6,
+   "ghg": 0,
+   "tb": true,
+   "nums": 0,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 62,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 11,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 1,
+   "no": 63,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 5,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 64,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 6,
+   "ghg": 0,
+   "tb": true,
+   "nums": 1,
+   "ghg_nums": 0,
+   "no_scope": 0,
+   "no": 65,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 15,
+   "ghg": 3,
+   "tb": true,
+   "nums": 10,
+   "ghg_nums": 4,
+   "no_scope": 9,
+   "no": 66,
+   "period_end_year": "2026"
+  },
+  {
+   "hc": 8,
+   "ghg": 0,
+   "tb": true,
+   "nums": 2,
+   "ghg_nums": 0,
+   "no_scope": 2,
+   "no": 67,
+   "period_end_year": "2026"
+  }
+ ]
+}
