@@ -1,0 +1,85 @@
+{
+ "summary": {
+  "A_中央値": 291,
+  "B合計_A合計": [
+   381,
+   1230
+  ],
+  "B_中央値": 76,
+  "参考_3字以上のB_A": [
+   117,
+   864
+  ],
+  "GHGの札の社": 4,
+  "候補の在る社": 4,
+  "候補合計": 229,
+  "項目の行に数が無い札": 762
+ },
+ "rows": {
+  "自動車": {
+   "A": 350,
+   "A_tagged": 344,
+   "A_ghg": 15,
+   "A_tb": 6,
+   "B": 62,
+   "B3_A": 269,
+   "B3": 29,
+   "C_checked": 75,
+   "C_no_number_line": 269,
+   "C_candidates": 75,
+   "pages": 70
+  },
+  "電機": {
+   "A": 366,
+   "A_tagged": 329,
+   "A_ghg": 2,
+   "A_tb": 37,
+   "B": 76,
+   "B3_A": 284,
+   "B3": 29,
+   "C_checked": 65,
+   "C_no_number_line": 264,
+   "C_candidates": 65,
+   "pages": 45
+  },
+  "商社": {
+   "A": 291,
+   "A_tagged": 232,
+   "A_ghg": 4,
+   "A_tb": 59,
+   "B": 120,
+   "B3_A": 203,
+   "B3": 45,
+   "C_checked": 96,
+   "C_no_number_line": 136,
+   "C_candidates": 80,
+   "pages": 76
+  },
+  "銀行": {
+   "A": 64,
+   "A_tagged": 40,
+   "A_ghg": 3,
+   "A_tb": 24,
+   "B": 28,
+   "B3_A": 43,
+   "B3": 7,
+   "C_checked": 0,
+   "C_no_number_line": 40,
+   "C_candidates": 0,
+   "pages": 101
+  },
+  "食品": {
+   "A": 159,
+   "A_tagged": 62,
+   "A_ghg": 0,
+   "A_tb": 97,
+   "B": 95,
+   "B3_A": 65,
+   "B3": 7,
+   "C_checked": 9,
+   "C_no_number_line": 53,
+   "C_candidates": 9,
+   "pages": 102
+  }
+ }
+}
