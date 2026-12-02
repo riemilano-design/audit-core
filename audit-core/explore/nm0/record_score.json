@@ -1,0 +1,607 @@
+{
+ "summary": {
+  "元": {
+   "一致": 343,
+   "不一致": 4,
+   "要確認": 50,
+   "判定不能": 1
+  },
+  "誤り": {
+   "年・値が違う": {
+    "不一致": 9,
+    "判定不能": 3,
+    "要確認": 2
+   },
+   "区分・値が違う": {
+    "不一致": 17
+   },
+   "期・升なし": {
+    "判定不能": 14
+   },
+   "数・値が違う": {
+    "不一致": 16,
+    "要確認": 2
+   },
+   "期・値が違う": {
+    "判定不能": 3,
+    "不一致": 1
+   },
+   "年・升なし": {
+    "判定不能": 4
+   },
+   "区分・升なし": {
+    "判定不能": 1
+   }
+  }
+ },
+ "rows": {
+  "IT機器_A1_inj": {
+   "numbers": 22,
+   "matched": 0,
+   "verdicts": {
+    "年・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "IT機器_A1_orig": {
+   "numbers": 22,
+   "matched": 22,
+   "verdicts": {
+    "一致": 22
+   },
+   "fields_ok": 22,
+   "wrong_cell": 0,
+   "ok_judged": 22
+  },
+  "IT機器_A2_inj": {
+   "numbers": 20,
+   "matched": 0,
+   "verdicts": {
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "IT機器_A2_orig": {
+   "numbers": 20,
+   "matched": 20,
+   "verdicts": {
+    "一致": 20
+   },
+   "fields_ok": 20,
+   "wrong_cell": 0,
+   "ok_judged": 20
+  },
+  "IT機器_A3_inj": {
+   "numbers": 22,
+   "matched": 0,
+   "verdicts": {
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "期・値が違う": {
+     "判定不能": 1
+    },
+    "年・値が違う": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "IT機器_A3_orig": {
+   "numbers": 22,
+   "matched": 22,
+   "verdicts": {
+    "一致": 22
+   },
+   "fields_ok": 22,
+   "wrong_cell": 0,
+   "ok_judged": 22
+  },
+  "ソフト_A1_inj": {
+   "numbers": 21,
+   "matched": 0,
+   "verdicts": {
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "ソフト_A1_orig": {
+   "numbers": 21,
+   "matched": 21,
+   "verdicts": {
+    "一致": 20,
+    "不一致": 1
+   },
+   "fields_ok": 21,
+   "wrong_cell": 0,
+   "ok_judged": 20
+  },
+  "ソフト_A2_inj": {
+   "numbers": 21,
+   "matched": 0,
+   "verdicts": {
+    "年・升なし": {
+     "判定不能": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "ソフト_A2_orig": {
+   "numbers": 21,
+   "matched": 21,
+   "verdicts": {
+    "一致": 19,
+    "不一致": 2
+   },
+   "fields_ok": 21,
+   "wrong_cell": 0,
+   "ok_judged": 19
+  },
+  "ソフト_A3_inj": {
+   "numbers": 22,
+   "matched": 0,
+   "verdicts": {
+    "年・升なし": {
+     "判定不能": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "ソフト_A3_orig": {
+   "numbers": 22,
+   "matched": 22,
+   "verdicts": {
+    "一致": 21,
+    "不一致": 1
+   },
+   "fields_ok": 22,
+   "wrong_cell": 0,
+   "ok_judged": 21
+  },
+  "フリマ_A1_inj": {
+   "numbers": 20,
+   "matched": 0,
+   "verdicts": {
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "フリマ_A1_orig": {
+   "numbers": 20,
+   "matched": 20,
+   "verdicts": {
+    "一致": 17,
+    "要確認": 2,
+    "判定不能": 1
+   },
+   "fields_ok": 19,
+   "wrong_cell": 0,
+   "ok_judged": 17
+  },
+  "フリマ_A2_inj": {
+   "numbers": 20,
+   "matched": 0,
+   "verdicts": {
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "フリマ_A2_orig": {
+   "numbers": 20,
+   "matched": 20,
+   "verdicts": {
+    "一致": 18,
+    "要確認": 2
+   },
+   "fields_ok": 20,
+   "wrong_cell": 0,
+   "ok_judged": 18
+  },
+  "フリマ_A3_inj": {
+   "numbers": 22,
+   "matched": 0,
+   "verdicts": {
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・升なし": {
+     "判定不能": 1
+    },
+    "年・値が違う": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "フリマ_A3_orig": {
+   "numbers": 22,
+   "matched": 22,
+   "verdicts": {
+    "一致": 20,
+    "要確認": 2
+   },
+   "fields_ok": 22,
+   "wrong_cell": 0,
+   "ok_judged": 20
+  },
+  "中古車_A1_inj": {
+   "numbers": 24,
+   "matched": 0,
+   "verdicts": {
+    "数・値が違う": {
+     "要確認": 1
+    },
+    "年・値が違う": {
+     "要確認": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "中古車_A1_orig": {
+   "numbers": 24,
+   "matched": 24,
+   "verdicts": {
+    "要確認": 15,
+    "一致": 9
+   },
+   "fields_ok": 24,
+   "wrong_cell": 0,
+   "ok_judged": 9
+  },
+  "中古車_A2_inj": {
+   "numbers": 24,
+   "matched": 0,
+   "verdicts": {
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・升なし": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "中古車_A2_orig": {
+   "numbers": 24,
+   "matched": 24,
+   "verdicts": {
+    "要確認": 14,
+    "一致": 10
+   },
+   "fields_ok": 24,
+   "wrong_cell": 0,
+   "ok_judged": 10
+  },
+  "中古車_A3_inj": {
+   "numbers": 21,
+   "matched": 0,
+   "verdicts": {
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "年・値が違う": {
+     "要確認": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "要確認": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "中古車_A3_orig": {
+   "numbers": 21,
+   "matched": 21,
+   "verdicts": {
+    "要確認": 15,
+    "一致": 6
+   },
+   "fields_ok": 21,
+   "wrong_cell": 0,
+   "ok_judged": 6
+  },
+  "医薬3_A1_inj": {
+   "numbers": 22,
+   "matched": 0,
+   "verdicts": {
+    "期・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "年・升なし": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "医薬3_A1_orig": {
+   "numbers": 22,
+   "matched": 22,
+   "verdicts": {
+    "一致": 22
+   },
+   "fields_ok": 22,
+   "wrong_cell": 0,
+   "ok_judged": 22
+  },
+  "医薬3_A2_inj": {
+   "numbers": 23,
+   "matched": 0,
+   "verdicts": {
+    "年・値が違う": {
+     "不一致": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "医薬3_A2_orig": {
+   "numbers": 23,
+   "matched": 23,
+   "verdicts": {
+    "一致": 23
+   },
+   "fields_ok": 23,
+   "wrong_cell": 0,
+   "ok_judged": 23
+  },
+  "医薬3_A3_inj": {
+   "numbers": 21,
+   "matched": 0,
+   "verdicts": {
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "医薬3_A3_orig": {
+   "numbers": 21,
+   "matched": 21,
+   "verdicts": {
+    "一致": 21
+   },
+   "fields_ok": 21,
+   "wrong_cell": 0,
+   "ok_judged": 21
+  },
+  "機械_A1_inj": {
+   "numbers": 23,
+   "matched": 0,
+   "verdicts": {
+    "期・値が違う": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "機械_A1_orig": {
+   "numbers": 23,
+   "matched": 23,
+   "verdicts": {
+    "一致": 23
+   },
+   "fields_ok": 23,
+   "wrong_cell": 0,
+   "ok_judged": 23
+  },
+  "機械_A2_inj": {
+   "numbers": 24,
+   "matched": 0,
+   "verdicts": {
+    "期・値が違う": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "年・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "機械_A2_orig": {
+   "numbers": 24,
+   "matched": 24,
+   "verdicts": {
+    "一致": 24
+   },
+   "fields_ok": 24,
+   "wrong_cell": 0,
+   "ok_judged": 24
+  },
+  "機械_A3_inj": {
+   "numbers": 26,
+   "matched": 0,
+   "verdicts": {
+    "年・値が違う": {
+     "不一致": 1
+    },
+    "区分・値が違う": {
+     "不一致": 1
+    },
+    "期・升なし": {
+     "判定不能": 1
+    },
+    "数・値が違う": {
+     "不一致": 1
+    }
+   },
+   "fields_ok": 0,
+   "wrong_cell": 0,
+   "ok_judged": 0
+  },
+  "機械_A3_orig": {
+   "numbers": 26,
+   "matched": 26,
+   "verdicts": {
+    "一致": 26
+   },
+   "fields_ok": 26,
+   "wrong_cell": 0,
+   "ok_judged": 26
+  }
+ }
+}
